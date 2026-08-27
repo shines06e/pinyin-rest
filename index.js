@@ -2,9 +2,11 @@
 
 'use strict'
 
-const pinyinOrHanzi = (text) => {
-  return /[\u4e00-\u9fa5]/.test(text) ? 'mandarin' : 'pinyin';
-}
+// Force-unwraps the modern module packaging format explicitly
+const pinyinOrHanziModule = require('pinyin-or-hanzi');
+const pinyinOrHanzi = (typeof pinyinOrHanziModule === 'function') 
+  ? pinyinOrHanziModule 
+  : (pinyinOrHanziModule.default || ((text) => /[\u4e00-\u9fa5]/.test(text) ? 'mandarin' : 'pinyin'));
 const hanziToZhuyin = require('hanzi-to-zhuyin')
 const convertPinyin = require('pinyin-convert')
 const splitPinyin = require('pinyin-split')
