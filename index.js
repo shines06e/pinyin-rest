@@ -2,7 +2,8 @@
 
 'use strict'
 
-const pinyinOrHanzi = require('pinyin-or-hanzi').default || require('pinyin-or-hanzi')
+const pinyinOrHanziRaw = require('pinyin-or-hanzi')
+const pinyinOrHanzi = pinyinOrHanziRaw.default || pinyinOrHanziRaw
 const hanziToZhuyin = require('hanzi-to-zhuyin')
 const convertPinyin = require('pinyin-convert')
 const splitPinyin = require('pinyin-split')
