@@ -187,8 +187,8 @@ app.get('/hsk/:query', async (req, res) => {
 	}
 })
 
-const port = Number(process.env.PORT || 8080)
-http.createServer(app).listen(port, ip.address(), async err => {
+const port = Number(process.env.PORT || 10000) // Changed default port to 10000 for Render
+http.createServer(app).listen(port, '0.0.0.0', async err => { // Forced global 0.0.0.0 binding
 	if (err) {
 		console.error(err)
 		process.exit(1)
