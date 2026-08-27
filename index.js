@@ -2,7 +2,9 @@
 
 'use strict'
 
-const { default: pinyinOrHanzi } = require('pinyin-or-hanzi')
+const pinyinOrHanzi = (text) => {
+  return /[\u4e00-\u9fa5]/.test(text) ? 'mandarin' : 'pinyin';
+}
 const hanziToZhuyin = require('hanzi-to-zhuyin')
 const convertPinyin = require('pinyin-convert')
 const splitPinyin = require('pinyin-split')
